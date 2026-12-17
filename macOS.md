@@ -27,7 +27,7 @@ Safari로 서버를 열고 **파일 → Dock에 추가**를 누릅니다. Chrome
 
 ## 2. Mac 앱
 
-Windows 앱([[Windows 앱|Windows-앱]])과 같은 앱(`muzplayer-windows` 저장소)을 맥에서 빌드합니다. 서버의 웹 화면을 그대로 띄우고, 다음 기능을 더합니다.
+Windows 앱([[Windows 앱|Windows-앱]])과 같은 앱입니다. 서버의 웹 화면을 그대로 띄우고, 다음 기능을 더합니다.
 
 - **메뉴 막대:** 재생 중이면 아이콘 옆에 곡 이름이 보입니다. 메뉴로 재생·일시정지·다음·이전을 하고, 미니 플레이어, 서버 바꾸기, 로그인할 때 열기, 종료를 고릅니다.
 - **창을 닫아도 재생:** 빨간 버튼이나 ⌘W는 창만 숨깁니다. 끝내려면 ⌘Q나 메뉴 막대 → 종료를 씁니다. Dock 아이콘을 누르면 창이 다시 열립니다.
@@ -40,34 +40,35 @@ Windows 앱([[Windows 앱|Windows-앱]])과 같은 앱(`muzplayer-windows` 저�
   | ⌃⌥⌘M | 미니 플레이어 |
 
   ⌃⌥Space는 맥에서 입력 소스(한/영) 전환이라 피했습니다.
-- **미니 플레이어:** 늘 다른 창 위에 떠 있는 작은 창입니다. 커버, 곡, ⏮ ⏯ ⏭가 있습니다.
+- **미니 플레이어:** 늘 다른 창 위에 떠 있는 작은 창입니다. 커버, 곡, ⏮ ⏯ ⏭, 재생 시간과 진행바, 음악에 맞춰 움직이는 막대가 있습니다.
+  - 진행바를 누르거나 끌어서 위치를 옮깁니다(앱 0.7.8, 서버 0.89.2 이상).
+  - 색은 재생 중인 곡의 커버를 따릅니다.
   - 아무 데나 끌어다 둡니다. 커버를 누르면 플레이어 창이 열립니다.
   - 모든 데스크톱(Space)에서 보입니다.
-  - 커버는 서버 0.84 이상에서 보입니다.
+- **가사 창:** 미니 플레이어의 마이크 버튼으로 켜는, 따로 떠 있는 창입니다. 잠금·투명도·강조색 같은 설정은 [[Windows 앱|Windows-앱]]의 "가사 창"과 같습니다(메뉴 막대 → 가사 창, 또는 우클릭).
 - **로그인할 때 열기:** 맥을 켜면 창 없이 메뉴 막대에만 떠 있습니다.
 - 미디어 키와 제어 센터의 "지금 재생 중"도 동작합니다.
 
 ### 설치
 
-1. [muzplayer-windows 릴리즈](https://gitea.nurilab.pe.kr/nuricom/muzplayer-windows/releases)에서 맥에 맞는 zip을 받습니다.
-   - 인텔 맥과 VM: `muzplayer-<버전>-mac-x64.zip`
-   - M 칩 맥: `muzplayer-<버전>-mac-arm64.zip`
+1. [릴리즈](https://github.com/zardkim/muzplayer-app/releases/latest)에서 맥에 맞는 dmg를 받습니다(앱 0.7.4부터).
+   - 인텔 맥과 VM: `muzplayer-<버전>-mac-x64.dmg`
+   - M 칩 맥: `muzplayer-<버전>-mac-arm64.dmg`
    - 내 맥이 어느 쪽인지는 애플 메뉴 → 이 Mac에 관하여의 "칩"(Apple M…)이나 "프로세서"(Intel)로 확인합니다.
-2. zip을 풀고 `muzplayer.app`을 **응용 프로그램** 폴더로 옮깁니다.
-3. 터미널에서 한 번 실행합니다. 서명하지 않은 개인용 앱이라, 그냥 열면 "손상되었습니다"라며 막힙니다.
+2. dmg를 열고, 창 안의 `muzplayer`를 옆의 **Applications** 폴더로 끌어 놓습니다.
+3. 터미널에서 한 번 실행합니다. Apple 인증을 받지 않은 개인용 앱이라, 하지 않으면 열리지 않습니다. 터미널 대신, 한 번 열어 본 뒤 **시스템 설정 → 개인정보 보호 및 보안**의 **그래도 열기**를 눌러도 됩니다.
 
    ```bash
-   xattr -cr /Applications/muzplayer.app                      # 인터넷에서 받은 표시 지우기
-   codesign --force --deep -s - /Applications/muzplayer.app   # M 칩 맥만: 이 맥에서 서명
+   xattr -cr /Applications/muzplayer.app   # 인터넷에서 받은 표시 지우기
    ```
 
+   zip(`muzplayer-<버전>-mac-<칩>.zip`)으로 설치했다면 M 칩 맥은 `codesign --force --deep -s - /Applications/muzplayer.app`도 실행합니다(zip의 앱은 서명되어 있지 않음).
 4. 앱을 열고 서버 주소를 넣어 연결합니다.
-5. 이 맥에서 소리가 나게 하려면(Siri나 휴대폰에서 틀기) 앱 안의 **설정 → 외부 연동 → 이 기기에서 원격 재생 받기**를 켭니다.
+5. Siri나 휴대폰에서 이 맥으로 틀 수 있습니다. 앱은 원격 재생 받기가 처음부터 켜져 있습니다(서버 0.85.9 이상; 설정 → 외부 연동 → 이 기기에서 원격 재생 받기).
    - 앱은 창을 닫아도 연결을 유지합니다. 그래서 늘 켜 두는 "소리 내는 기기"로 알맞습니다.
 
-**새 버전:** 앱 안의 설정 → 홈 화면에 추가에 "새 버전이 있습니다"가 뜨면 **지금 업데이트**를 누릅니다(앱 0.5.0부터).
+**새 버전:** 사이드바 계정 위에 알림이 뜨면 **지금 업데이트**를 누릅니다. 설정 → 버전 정보 → **업데이트 확인**으로 직접 확인할 수도 있습니다.
 - 앱이 이 맥에 맞는 zip을 받아 바꿔 넣고 다시 엽니다. 3의 명령도 앱이 알아서 하고, 설정과 로그인은 그대로 남습니다.
-- 0.4.x는 이 기능이 없으므로, 0.5.0은 한 번 위 1~3으로 직접 설치합니다.
 - 기록: `~/Library/Logs/muzplayer-update.log`
 
 ### 직접 빌드 (선택)
@@ -76,8 +77,8 @@ Windows 앱([[Windows 앱|Windows-앱]])과 같은 앱(`muzplayer-windows` 저�
 
 ```bash
 # Node.js가 없으면: https://nodejs.org 에서 LTS 설치(또는 brew install node)
-git clone https://gitea.nurilab.pe.kr/nuricom/muzplayer-windows.git
-cd muzplayer-windows
+git clone https://github.com/zardkim/muzplayer-app.git
+cd muzplayer-app
 npm ci
 npm start           # 바로 띄워 보기
 npm run dist:mac    # release/mac*/muzplayer.app 과 zip
@@ -140,25 +141,16 @@ macOS 15 이상에는 `jq`가 들어 있습니다. 그보다 오래된 맥은 `b
 
 결과를 소리로 듣고 싶으면 마지막에 **텍스트 말하기**를 붙입니다. 결과는 "▶ 밤편지 · 아이유" 같은 한 줄입니다.
 
-### 아이폰 · 애플워치 · 홈팟 (셸 없이)
+### 아이폰 · 애플워치 · 홈팟 (받아서 바로)
 
-아이폰 단축어는 셸 스크립트를 못 돌리므로 API를 직접 부릅니다. 아래 동작을 차례로 넣습니다.
+만들어 둔 단축어를 받아 추가합니다. 받는 곳과 자세한 설명: 저장소의 [clients/shortcuts](https://github.com/zardkim/muzplayer/tree/main/clients/shortcuts)
 
-1. **텍스트 요청**: "무엇을 틀까요?"
-2. **URL의 콘텐츠 가져오기**
-   - URL: `https://<서버>/api/v1/remote/command`
-   - 방법: **POST**
-   - 헤더: `Authorization` = `Bearer muz_…`(토큰), `Content-Type` = `application/json`
-   - 요청 본문: **JSON**
-     - `command`(텍스트) = `play_search`
-     - `args`(사전) 안에 `q`(텍스트) = **제공된 입력**(1번의 결과)
-3. (선택) **사전 값 가져오기**: `state`의 `track`의 `title` → **텍스트 말하기**
-
-멈추기나 다음 곡은 2번만 있으면 됩니다. 본문은 `command` = `pause` 또는 `next`이고 `args`는 비워 둡니다.
-
-- 아이폰에서 만든 단축어는 iCloud로 애플워치와 홈팟에서도 쓸 수 있습니다.
-- 소리는 받기를 켠 기기에서 납니다. 예를 들어 맥에서 Mac 앱을 켜 두면 아이폰 Siri로 맥 스피커에 음악을 틉니다.
-- 아이폰은 집 밖에서도 부르므로 외부 주소(https)를 씁니다. 그러려면 프록시의 WebSocket이 켜져 있어야 합니다.
+- 뮤즈 틀어줘 · 뮤즈 멈춰 · 뮤즈 다음 곡 · 뮤즈 이전 곡 · 지금 무슨 노래야
+- 추가할 때 서버 주소(외부 https), API 토큰(**제어** 권한), 재생할 기기 이름(비워 두면 최근 기기)을 묻습니다.
+- "뮤즈 틀어줘"는 Siri가 "무엇을 틀까요?"라고 물을 때 답합니다. 이름 뒤에 붙여 말한 것은 단축어로 넘어가지 않습니다.
+- 소리는 muzplayer를 열어 둔 기기에서 납니다. Windows·Mac 앱은 켜 두기만 하면 되고(0.85.9부터 원격 재생 받기가 처음부터 켜짐), 브라우저·휴대폰은 원격 재생 받기를 켭니다.
+- 이 단축어는 Mac에서도 그대로 씁니다(`muz` 설치 없이).
+- 서버 0.85.9 이상이 필요합니다(`POST /api/v1/remote/siri`).
 
 ## 5. SwiftBar (메뉴 막대)
 
